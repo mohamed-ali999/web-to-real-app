@@ -447,7 +447,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
         </div>
       </div>
 
-      <form id="reqForm" method="POST" target="fsFrame" novalidate>
+      <form id="reqForm" novalidate>
         <div class="field">
           <label for="f-name">الاسم <span class="req">*</span></label>
           <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="اسمك">
@@ -485,10 +485,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
           <input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off">
         </div>
 
-        <input type="hidden" name="_subject" value="طلب تطبيق جديد — web to real app">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" id="f-next" value="https://web-to-real-app.pages.dev/?sent=1">
 
         <div class="form-foot">
           <button class="btn btn-primary" type="submit" id="reqBtn">ابعت الطلب</button>
@@ -504,8 +500,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
           <a data-mail href="#request">البريد</a>.
         </p>
       </form>
-      <iframe name="fsFrame" id="fsFrame" title="إرسال الطلب" aria-hidden="true" tabindex="-1"
-        style="position:absolute;left:-9999px;width:1px;height:1px;border:0"></iframe>
       <noscript>
         <p class="privacy-mini">الفورم محتاج تفعيل الجافاسكريبت في المتصفح. لو مش شغال، ابعت بياناتك على البريد اللي في صفحة الخصوصية.</p>
       </noscript>
@@ -564,9 +558,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
       <div class="privacy-box">
         <h3>بياناتك في الفورم</h3>
         <ul>
-          <li>اللي بتكتبه في الفورم (الاسم، وسيلة التواصل، لينك موقعك، ملاحظاتك) بيتبعت على بريدنا عن طريق خدمة استقبال نماذج (FormSubmit)، وبنستخدمه للرد على طلبك وبس.</li>
+          <li>اللي بتكتبه في الفورم (الاسم، وسيلة التواصل، لينك موقعك، ملاحظاتك) بيتحفظ في قاعدة بيانات المشروع على Firebase وبيوصل لبريدنا، وبنستخدمه للرد على طلبك وبس.</li>
           <li>مفيش كوكيز تتبع ولا أدوات تحليلات ولا إعلانات على الصفحة دي.</li>
-          <li>مش بنشارك بياناتك مع أي حد تالت غير خدمة الفورم اللي بتنقل الرسالة على بريدنا.</li>
+          <li>مش بنشارك بياناتك مع أي حد تالت.</li>
           <li>لو بعتّ طلب وعايز نحذفه، ابعت لنا وهنمسحه.</li>
         </ul>
         <h3 style="margin-top:16px">ملفات موقعك</h3>
@@ -597,6 +591,7 @@ const SITE_NAME = "web to real app";
 const PAGE_TITLE_AR = "تحويل موقعك إلى تطبيق أندرويد أصلي";
 const SHAPE = "native";
 const CONTACT_EMAIL = "max62076207@gmail.com";
+const FB_DB_URL = "https://web-to-real-app-default-rtdb.firebaseio.com";
 /* ============================================================ */
 
 /* كل الكلام اللي بيتغير حسب شكل الخدمة في الكائن ده وبس */
@@ -746,39 +741,20 @@ const COPY = {
     statusEl.textContent = text;
   }
 
-  /* لو رجع من الإرسال العادي */
-  if (/[?&]sent=1/.test(location.search)) {
-    show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على وسيلة التواصل اللي كتبتها.');
-  }
-
   /* البريد في مكان واحد: CONTACT_EMAIL فوق */
-  form.setAttribute('action', 'https://formsubmit.co/' + CONTACT_EMAIL);
-  var nextField = document.getElementById('f-next');
-  if (nextField) nextField.value = location.origin + '/?sent=1';
   document.querySelectorAll('[data-mail]').forEach(function(a){
     a.setAttribute('href', 'mailto:' + CONTACT_EMAIL);
     a.textContent = CONTACT_EMAIL;
   });
 
-  var frame = document.getElementById('fsFrame');
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
 
-  function sentBack(){
-    /* الفورم بيتبعت في إطار مخفي؛ لو رجع على ?sent=1 يبقى وصل، ولو لسه على formsubmit.co يبقى مابعتش */
-    try {
-      var href = frame.contentWindow.location.href;
-      return !!(href && href.indexOf('sent=1') !== -1);
-    } catch (err) {
-      return false; /* نطاق تاني = لسه عند FormSubmit */
-    }
-  }
-
-  form.addEventListener('submit', function(e){
     var name = F.name.value.trim();
     var contact = F.contact.value.trim();
     var site = F.site.value.trim();
-    if (F.honey.value.trim()) { e.preventDefault(); return; } /* bot */
+    if (F.honey.value.trim()) return; /* bot */
     if (!name || !contact || !site) {
-      e.preventDefault();
       show('err', 'لازم تكتب الاسم ووسيلة التواصل ولينك الموقع.');
       return;
     }
@@ -788,18 +764,37 @@ const COPY = {
     statusEl.className = 'status';
     statusEl.textContent = '';
 
-    setTimeout(function(){
-      if (sentBack()) {
-        form.reset();
-        show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على وسيلة التواصل اللي كتبتها.');
-        btn.textContent = 'اتبعت ✓';
-        setTimeout(function(){ btn.disabled = false; btn.textContent = 'ابعت طلب تاني'; }, 3000);
-      } else {
-        show('err', 'الطلب مابعتش. جرّب تاني بعد شوية، أو ابعت نفس البيانات على ' + CONTACT_EMAIL + '.');
-        btn.disabled = false;
-        btn.textContent = 'ابعت الطلب';
-      }
-    }, 3500);
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 15000);
+    try {
+      var res = await fetch(FB_DB_URL + '/appRequests.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          contact: contact,
+          site: site,
+          screens: F.screens.value,
+          notes: F.notes.value.trim(),
+          createdAt: Date.now()
+        }),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('failed');
+      var data = await res.json();
+      if (!data || !data.name) throw new Error('failed');
+
+      form.reset();
+      show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على ' + contact + '.');
+      btn.textContent = 'اتبعت ✓';
+      setTimeout(function(){ btn.disabled = false; btn.textContent = 'ابعت طلب تاني'; }, 3500);
+    } catch (err) {
+      clearTimeout(timer);
+      show('err', 'الطلب مابعتش. جرّب تاني بعد شوية، أو ابعت نفس البيانات على ' + CONTACT_EMAIL + '.');
+      btn.disabled = false;
+      btn.textContent = 'ابعت الطلب';
+    }
   });
 })();
 </script>
