@@ -50,7 +50,7 @@ a:hover{text-decoration:underline}
 h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-0.01em;font-weight:700}
 p{margin:0}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.16em;color:var(--ink-3)}
+.mono{font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-3)}
 
 /* header */
 header{
@@ -110,13 +110,15 @@ h1 em{font-style:normal;color:var(--accent)}
   background:#FFFDF6;border:1px solid #EADFC2;border-right:4px solid var(--warm);
   border-radius:12px;padding:16px 18px;margin-top:34px;max-width:800px;
 }
-.note .mono{color:var(--warm);letter-spacing:.1em}
+.note .mono{color:var(--warm);letter-spacing:.02em}
 .note p{font-size:15px;color:#4A3B24}
 
 /* sections */
-section{padding:56px 0}
+section{padding:56px 0;scroll-margin-top:72px}
 section + section{border-top:1px solid var(--line)}
 .sec-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;margin-bottom:28px}
+@media(max-width:700px){.sec-head{grid-template-columns:1fr;gap:4px;align-items:start}}
+#top{scroll-margin-top:70px}
 h2{font-size:clamp(22px,3.6vw,30px)}
 .sub{color:var(--ink-3);font-size:15.5px;margin-top:8px;max-width:64ch}
 
@@ -126,7 +128,7 @@ h2{font-size:clamp(22px,3.6vw,30px)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .card h3{font-size:17.5px;margin-bottom:8px}
 .card p{color:var(--ink-2);font-size:15px}
-.card .num{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);letter-spacing:.14em;display:block;margin-bottom:12px}
+.card .num{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:11.5px;font-weight:600;color:var(--accent);letter-spacing:.02em;display:block;margin-bottom:12px}
 .icon{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:14px;color:var(--accent-d)}
 .icon svg{width:18px;height:18px}
 
@@ -140,6 +142,9 @@ h2{font-size:clamp(22px,3.6vw,30px)}
 .compare h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .compare .no h3{color:#8A4A22}
 .compare .yes h3{color:var(--accent-d)}
+.compare .adjust{background:#F5F8F6}
+.compare .adjust h3{color:var(--accent-d)}
+.compare .adjust li::before{background:var(--accent);opacity:.45}
 .compare ul{list-style:none;margin:0;padding:0}
 .compare li{position:relative;padding-inline-start:22px;font-size:14.5px;color:var(--ink-2);margin-bottom:9px}
 .compare li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:8px;height:8px;border-radius:2px;background:currentColor;opacity:.35}
@@ -335,8 +340,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
             <li>نفس الخدمات اللي موقعك بيستخدمها، مش نسخة منفصلة من البيانات.</li>
           </ul>
         </div>
-        <div class="no">
-          <h3><span aria-hidden="true">↻</span> بيتظبط على الموبايل</h3>
+        <div class="adjust">
+          <h3><span aria-hidden="true">•</span> بيتظبط على الموبايل</h3>
           <ul>
             <li>القوايم الطويلة بتتحوّل لتبويبات أو سحب من الجنب.</li>
             <li>الجداول العريضة بتتقسم أو بتتفتح أفقي.</li>
@@ -442,7 +447,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
         </div>
       </div>
 
-      <form id="reqForm" novalidate>
+      <form id="reqForm" action="https://formsubmit.co/max62076207@gmail.com" method="POST" novalidate>
         <div class="field">
           <label for="f-name">الاسم <span class="req">*</span></label>
           <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="اسمك">
@@ -480,14 +485,23 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
           <input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off">
         </div>
 
+        <input type="hidden" name="_subject" value="طلب تطبيق جديد — web to real app">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://web-to-real-app.pages.dev/?sent=1">
+
         <div class="form-foot">
           <button class="btn btn-primary" type="submit" id="reqBtn">ابعت الطلب</button>
-          <span class="mono" style="letter-spacing:.08em">الرد عادةً في نفس اليوم</span>
+          <span class="mono" style="letter-spacing:.02em">الرد عادةً في نفس اليوم</span>
         </div>
         <div class="status" id="reqStatus" role="status" aria-live="polite"></div>
         <p class="privacy-mini">
           بتبعت البيانات دي على بريدنا بس، ومش بنستخدمها غير للرد على طلبك.
           <a href="#privacy">تفاصيل الخصوصية</a>.
+        </p>
+        <p class="privacy-mini">
+          لو الفورم مابعتش لأي سبب، ابعت نفس البيانات على
+          <a href="mailto:max62076207@gmail.com">max62076207@gmail.com</a>.
         </p>
       </form>
     </div>
@@ -713,6 +727,14 @@ const COPY = {
   var form = document.getElementById('reqForm');
   var btn = document.getElementById('reqBtn');
   var statusEl = document.getElementById('reqStatus');
+  var F = {
+    name: document.getElementById('f-name'),
+    contact: document.getElementById('f-contact'),
+    site: document.getElementById('f-site'),
+    screens: document.getElementById('f-screens'),
+    notes: document.getElementById('f-notes'),
+    honey: document.getElementById('f-hp')
+  };
   var ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
 
   function show(kind, text){
@@ -720,54 +742,25 @@ const COPY = {
     statusEl.textContent = text;
   }
 
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
+  /* لو رجع من الإرسال العادي */
+  if (/[?&]sent=1/.test(location.search)) {
+    show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على وسيلة التواصل اللي كتبتها.');
+  }
 
-    var name = form.name.value.trim();
-    var contact = form.contact.value.trim();
-    var site = form.site_link.value.trim();
-    if (form._honey.value.trim()) return; /* bot */
+  form.addEventListener('submit', function(e){
+    var name = F.name.value.trim();
+    var contact = F.contact.value.trim();
+    var site = F.site.value.trim();
+    if (F.honey.value.trim()) { e.preventDefault(); return; } /* bot */
     if (!name || !contact || !site) {
+      e.preventDefault();
       show('err', 'لازم تكتب الاسم ووسيلة التواصل ولينك الموقع.');
       return;
     }
-
+    /* الإرسال العادي: الفورم بيتبعت لـ FormSubmit كصفحة كاملة وبيرجع لنا بـ ?sent=1 */
     btn.disabled = true;
     btn.textContent = 'بنبعت...';
-    statusEl.className = 'status';
-    statusEl.textContent = '';
-
-    var payload = {
-      _subject: 'طلب تطبيق جديد — ' + SITE_NAME,
-      _template: 'table',
-      _captcha: 'false',
-      'الاسم': name,
-      'وسيلة التواصل': contact,
-      'الموقع': site,
-      'عدد الشاشات': form.screens.value,
-      'ملاحظات': form.notes.value.trim() || '—',
-      'الصفحة': location.href
-    };
-
-    try {
-      var res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      var data = null;
-      try { data = await res.json(); } catch (err) {}
-      if (!res.ok || (data && data.success === false)) throw new Error('failed');
-
-      form.reset();
-      show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على ' + contact + '.');
-      btn.textContent = 'اتبعت ✓';
-      setTimeout(function(){ btn.disabled = false; btn.textContent = 'ابعت طلب تاني'; }, 3500);
-    } catch (err) {
-      show('err', 'الطلب مابعتش. جرّب تاني بعد شوية، أو ابعت نفس البيانات على ' + CONTACT_EMAIL + '.');
-      btn.disabled = false;
-      btn.textContent = 'ابعت الطلب';
-    }
+    show('ok', 'بنبعت الطلب...');
   });
 })();
 </script>
