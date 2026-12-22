@@ -447,7 +447,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
         </div>
       </div>
 
-      <form id="reqForm" action="https://formsubmit.co/max62076207@gmail.com" method="POST" novalidate>
+      <form id="reqForm" method="POST" target="fsFrame" novalidate>
         <div class="field">
           <label for="f-name">الاسم <span class="req">*</span></label>
           <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="اسمك">
@@ -488,7 +488,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
         <input type="hidden" name="_subject" value="طلب تطبيق جديد — web to real app">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://web-to-real-app.pages.dev/?sent=1">
+        <input type="hidden" name="_next" id="f-next" value="https://web-to-real-app.pages.dev/?sent=1">
 
         <div class="form-foot">
           <button class="btn btn-primary" type="submit" id="reqBtn">ابعت الطلب</button>
@@ -501,9 +501,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
         </p>
         <p class="privacy-mini">
           لو الفورم مابعتش لأي سبب، ابعت نفس البيانات على
-          <a href="mailto:max62076207@gmail.com">max62076207@gmail.com</a>.
+          <a data-mail href="#request">البريد</a>.
         </p>
       </form>
+      <iframe name="fsFrame" id="fsFrame" title="إرسال الطلب" aria-hidden="true" tabindex="-1"
+        style="position:absolute;left:-9999px;width:1px;height:1px;border:0"></iframe>
+      <noscript>
+        <p class="privacy-mini">الفورم محتاج تفعيل الجافاسكريبت في المتصفح. لو مش شغال، ابعت بياناتك على البريد اللي في صفحة الخصوصية.</p>
+      </noscript>
     </div>
   </section>
 
@@ -625,7 +630,7 @@ const COPY = {
     deliver: [
       { t: "ملف APK جاهز للتثبيت", d: "يتثبت على أي موبايل أندرويد مباشرة، وتقدر تبعته لناس تجربه." },
       { t: "ملف AAB للمتجر", d: "النسخة اللي Google Play بيطلبها، لو قررت تنشر." },
-      { t: "كود المشروع كامل", d: "على ريبو خاص باسمك، مع تعليمات البناء (build) لو حبيت تعدّل." },
+      { t: "كود المشروع كامل", d: "على ريبو خاص باسمك، مع تعليمات البناء والتشغيل لو حبيت تعدّل." },
       { t: "أيقونة وشاشة بداية", d: "على هوية موقعك، أو بنعملهم من الصفر لو مش عندك." },
       { t: "نسخة تجريبية قبل التسليم", d: "بتجربها بنفسك، وبنعدّل اللي مش عاجبك قبل النسخة النهائية." },
       { t: "قائمة احتياجات المتجر", d: "حساب مطوّر Google Play (رسوم تسجيل تدفعها لجوجل مرة واحدة)، وصف التطبيق، صور الشاشات، وسياسة خصوصية." }
@@ -735,7 +740,6 @@ const COPY = {
     notes: document.getElementById('f-notes'),
     honey: document.getElementById('f-hp')
   };
-  var ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
 
   function show(kind, text){
     statusEl.className = 'status ' + kind;
@@ -745,6 +749,27 @@ const COPY = {
   /* لو رجع من الإرسال العادي */
   if (/[?&]sent=1/.test(location.search)) {
     show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على وسيلة التواصل اللي كتبتها.');
+  }
+
+  /* البريد في مكان واحد: CONTACT_EMAIL فوق */
+  form.setAttribute('action', 'https://formsubmit.co/' + CONTACT_EMAIL);
+  var nextField = document.getElementById('f-next');
+  if (nextField) nextField.value = location.origin + '/?sent=1';
+  document.querySelectorAll('[data-mail]').forEach(function(a){
+    a.setAttribute('href', 'mailto:' + CONTACT_EMAIL);
+    a.textContent = CONTACT_EMAIL;
+  });
+
+  var frame = document.getElementById('fsFrame');
+
+  function sentBack(){
+    /* الفورم بيتبعت في إطار مخفي؛ لو رجع على ?sent=1 يبقى وصل، ولو لسه على formsubmit.co يبقى مابعتش */
+    try {
+      var href = frame.contentWindow.location.href;
+      return !!(href && href.indexOf('sent=1') !== -1);
+    } catch (err) {
+      return false; /* نطاق تاني = لسه عند FormSubmit */
+    }
   }
 
   form.addEventListener('submit', function(e){
@@ -757,10 +782,24 @@ const COPY = {
       show('err', 'لازم تكتب الاسم ووسيلة التواصل ولينك الموقع.');
       return;
     }
-    /* الإرسال العادي: الفورم بيتبعت لـ FormSubmit كصفحة كاملة وبيرجع لنا بـ ?sent=1 */
+
     btn.disabled = true;
     btn.textContent = 'بنبعت...';
-    show('ok', 'بنبعت الطلب...');
+    statusEl.className = 'status';
+    statusEl.textContent = '';
+
+    setTimeout(function(){
+      if (sentBack()) {
+        form.reset();
+        show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على وسيلة التواصل اللي كتبتها.');
+        btn.textContent = 'اتبعت ✓';
+        setTimeout(function(){ btn.disabled = false; btn.textContent = 'ابعت طلب تاني'; }, 3000);
+      } else {
+        show('err', 'الطلب مابعتش. جرّب تاني بعد شوية، أو ابعت نفس البيانات على ' + CONTACT_EMAIL + '.');
+        btn.disabled = false;
+        btn.textContent = 'ابعت الطلب';
+      }
+    }, 3500);
   });
 })();
 </script>
