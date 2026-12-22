@@ -27,7 +27,8 @@
      ============================================================ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" fetchpriority="low">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F6B5C'/%3E%3Cpath d='M20 24h24M32 24v20' stroke='%23FBFAF6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -81,6 +82,32 @@ nav a{color:var(--ink-2);font-size:14.5px;font-weight:500}
 nav a:hover{color:var(--ink);text-decoration:none}
 .nav-cta{display:inline-block;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:9px 16px;border-radius:10px}
 .nav-cta:hover{background:var(--accent-d);text-decoration:none}
+.authbox{display:flex;align-items:center;gap:8px}
+.authbtn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line-2);
+color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer}
+.authbtn:hover{border-color:var(--accent);color:var(--accent-d)}
+.authbtn img{width:20px;height:20px;border-radius:50%;display:block}
+.authname{font-size:13.5px;color:var(--ink-2);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:820px){.authname{display:none}}
+.proj{display:grid;gap:14px;max-width:760px}
+.projcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.projtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;
+background:var(--accent-soft);color:var(--accent-d);border:1px solid #CFE1D9}
+.chip.new{background:#FFF6E9;color:#8A4A22;border-color:#EADFC2}
+.chip.ready{background:#E9F6EE;color:#146B3A;border-color:#C8E6D3}
+.projmeta{font-size:13.5px;color:var(--ink-3)}
+.projmeta b{color:var(--ink);font-weight:600}
+.projline{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:14.5px;color:var(--ink-2);padding:7px 0;border-bottom:1px dashed var(--line)}
+.projline:last-child{border-bottom:0}
+.projline span:first-child{color:var(--ink-3);font-size:13.5px}
+.eta{background:#F5F8F6;border:1px solid #DCE7E1;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:var(--ink-2)}
+.eta b{color:var(--accent-d)}
+.signin-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.gbtn{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line-2);color:var(--ink);
+font-family:inherit;font-size:15px;font-weight:600;padding:11px 18px;border-radius:11px;cursor:pointer}
+.gbtn:hover{border-color:#9AA5A0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.gbtn svg{width:18px;height:18px}
 @media(max-width:820px){nav .hide-s{display:none}}
 
 /* hero */
@@ -284,6 +311,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
       <a class="hide-s" href="#deliver">بتستلم إيه</a>
       <a class="hide-s" href="#faq">أسئلة</a>
       <a class="nav-cta" href="#request">اطلب مشروعك</a>
+      <div class="authbox" id="authBox"></div>
     </nav>
   </div>
 </header>
@@ -532,10 +560,34 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
     </div>
   </section>
 
+  <section id="project">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">08 / مشروعي</span>
+        <div>
+          <h2>مشروعي</h2>
+          <p class="sub">لو سجلت دخول بجوجل وانت بتبعت الطلب، مشروعك بيظهر هنا بحالته والوقت الباقي، ولما يخلص بتلاقي لينك التسليم.</p>
+        </div>
+      </div>
+      <div class="proj" id="projectBody">
+        <div class="projcard">
+          <p class="sub" style="margin:0 0 14px">سجل دخول بجوجل عشان تشوف مشروعك هنا.</p>
+          <div class="signin-cta">
+            <button class="gbtn" type="button" data-signin>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.1h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.2z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.4-8.3 2.4-6.4 0-11.7-3.9-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+              دخول بجوجل
+            </button>
+            <span class="projmeta">الدخول اختياري — الفورم شغال من غير حساب.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <span class="mono">08 / أسئلة</span>
+        <span class="mono">09 / أسئلة</span>
         <div><h2>أسئلة بتتكرر</h2></div>
       </div>
       <div id="faqList">
@@ -578,7 +630,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
   <section id="privacy">
     <div class="wrap">
       <div class="sec-head">
-        <span class="mono">09 / الخصوصية</span>
+        <span class="mono">10 / الخصوصية</span>
         <div><h2>الخصوصية باختصار</h2></div>
       </div>
       <div class="privacy-box">
@@ -618,6 +670,10 @@ const PAGE_TITLE_AR = "تحويل موقعك إلى تطبيق أندرويد أ
 const SHAPE = "native";
 const CONTACT_EMAIL = "max62076207@gmail.com";
 const FB_DB_URL = "https://web-to-real-app-default-rtdb.firebaseio.com";
+/* إعدادات Firebase Auth — apiKey من Firebase Console ← Project settings ← Your apps (Web app) */
+const FB_API_KEY = "PASTE_FIREBASE_WEB_API_KEY";
+const FB_AUTH_DOMAIN = "web-to-real-app.firebaseapp.com";
+const FB_PROJECT_ID = "web-to-real-app";
 /* ============================================================ */
 
 /* كل الكلام اللي بيتغير حسب شكل الخدمة في الكائن ده وبس */
@@ -796,14 +852,17 @@ const COPY = {
 
     try {
       /* 1) جزء الشغل — ده اللي أي متابع يقدر يقراه */
-      var workRes = await fetch(FB_DB_URL + '/appWork.json', Object.assign({
+      var workBody = {
+        site: site,
+        screens: F.screens.value,
+        notes: F.notes.value.trim(),
+        createdAt: Date.now()
+      };
+      if (window.W2R && window.W2R.uid) workBody.uid = window.W2R.uid;
+      var workUrl = FB_DB_URL + '/appWork.json' + (window.W2R && window.W2R.token ? '?auth=' + encodeURIComponent(window.W2R.token) : '');
+      var workRes = await fetch(workUrl, Object.assign({
         method: 'POST',
-        body: JSON.stringify({
-          site: site,
-          screens: F.screens.value,
-          notes: F.notes.value.trim(),
-          createdAt: Date.now()
-        })
+        body: JSON.stringify(workBody)
       }, opts));
       if (!workRes.ok) throw new Error('work');
       var work = await workRes.json();
@@ -811,7 +870,7 @@ const COPY = {
       var key = work.name;
 
       /* 2) بيانات التواصل — مقفولة، بنفس المفتاح بالظبط */
-      var contactRes = await fetch(FB_DB_URL + '/appContacts/' + key + '.json', Object.assign({
+      var contactRes = await fetch(FB_DB_URL + '/appContacts/' + key + '.json' + (window.W2R && window.W2R.token ? '?auth=' + encodeURIComponent(window.W2R.token) : ''), Object.assign({
         method: 'PUT',
         body: JSON.stringify({ name: name, contact: contact })
       }, opts));
@@ -820,6 +879,7 @@ const COPY = {
 
       form.reset();
       show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على ' + contact + '.');
+      if (window.W2R && window.W2R.uid && typeof window.W2R.reload === 'function') window.W2R.reload();
       btn.textContent = 'اتبعت ✓';
       setTimeout(function(){ btn.disabled = false; btn.textContent = 'ابعت طلب تاني'; }, 3500);
     } catch (err) {
@@ -827,6 +887,151 @@ const COPY = {
       show('err', 'الطلب مابعتش. جرّب تاني بعد شوية، أو ابعت نفس البيانات على ' + CONTACT_EMAIL + '.');
       btn.disabled = false;
       btn.textContent = 'ابعت الطلب';
+    }
+  });
+})();
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+<script>
+/* ============================================================
+   الدخول بجوجل + صفحة المشروع
+   ============================================================ */
+window.W2R = { uid: null, token: null, reload: null };
+
+(function(){
+  var STATUS = {
+    new:       { label: 'وصل الطلب',        cls: 'new' },
+    working:   { label: 'جاري الشغل',        cls: '' },
+    ready:     { label: 'جاهز للتسليم',      cls: 'ready' },
+    delivered: { label: 'اتسلّم',            cls: 'ready' }
+  };
+
+  function el(html){ var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function fmtDate(ms){
+    try { return new Date(ms).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return ''; }
+  }
+
+  var auth = null;
+
+  function authBoxSignIn(){
+    var box = document.getElementById('authBox');
+    if (!box) return;
+    box.innerHTML = '';
+    var b = el('<button class="authbtn" type="button" data-signin>دخول بجوجل</button>');
+    box.appendChild(b);
+  }
+
+  function authBoxUser(user){
+    var box = document.getElementById('authBox');
+    if (!box) return;
+    box.innerHTML = '';
+    var b = el('<button class="authbtn" type="button" data-signout title="تسجيل الخروج">' +
+      (user.photoURL ? '<img src="' + esc(user.photoURL) + '" alt="">' : '') +
+      '<span class="authname">' + esc(user.displayName || 'حسابي') + '</span></button>');
+    box.appendChild(b);
+  }
+
+  function promptSignIn(msg){
+    var body = document.getElementById('projectBody');
+    if (!body) return;
+    body.innerHTML = '';
+    body.appendChild(el('<div class="projcard">' +
+      '<p class="sub" style="margin:0 0 14px">' + esc(msg) + '</p>' +
+      '<div class="signin-cta">' +
+      '<button class="gbtn" type="button" data-signin>دخول بجوجل</button>' +
+      '<span class="projmeta">الدخول اختياري — الفورم شغال من غير حساب.</span></div></div>'));
+  }
+
+  function card(item, key){
+    var st = STATUS[item.status] || STATUS.new;
+    var eta = item.eta ? '<div class="eta">الوقت الباقي: <b>' + esc(item.eta) + '</b></div>' : '';
+    var link = item.deliveredUrl
+      ? '<div style="margin-top:12px"><a class="btn btn-primary" style="font-size:14.5px;padding:11px 18px" href="' + esc(item.deliveredUrl) + '" target="_blank" rel="noopener">افتح التسليم</a></div>'
+      : '';
+    var notes = item.notes ? '<div class="projline"><span>ملاحظاتك</span><span>' + esc(item.notes) + '</span></div>' : '';
+    return '<div class="projcard">' +
+      '<div class="projtop"><span class="chip ' + st.cls + '">' + st.label + '</span>' +
+      '<span class="projmeta">' + (item.createdAt ? 'الطلب: ' + esc(fmtDate(item.createdAt)) : '') + '</span></div>' +
+      '<div class="projline"><span>الموقع</span><span>' + esc(item.site || '—') + '</span></div>' +
+      '<div class="projline"><span>الشاشات</span><span>' + esc(item.screens || '—') + '</span></div>' +
+      notes + eta + link + '</div>';
+  }
+
+  async function loadProject(){
+    var body = document.getElementById('projectBody');
+    if (!body || !auth || !auth.currentUser) return;
+    body.innerHTML = '<div class="projcard"><p class="sub" style="margin:0">بنجيب حالة مشروعك…</p></div>';
+    try {
+      var token = await auth.currentUser.getIdToken();
+      window.W2R.token = token;
+      var url = FB_DB_URL + '/appWork.json?auth=' + encodeURIComponent(token) +
+                '&orderBy="uid"&equalTo="' + encodeURIComponent(window.W2R.uid) + '"';
+      var res = await fetch(url);
+      if (!res.ok) throw new Error('read ' + res.status);
+      var data = await res.json() || {};
+      var keys = Object.keys(data);
+      body.innerHTML = '';
+      if (!keys.length) {
+        body.appendChild(el('<div class="projcard"><p class="sub" style="margin:0 0 12px">مفيش مشروع مربوط بحسابك لحد الآن. ابعت الطلب وانت مسجل دخول وهتلاقيه هنا.</p><a class="btn btn-ghost" href="#request">اطلب مشروعك</a></div>'));
+        return;
+      }
+      keys.sort(function(a,b){ return (data[b].createdAt||0) - (data[a].createdAt||0); });
+      keys.forEach(function(k){ body.appendChild(el(card(data[k], k))); });
+    } catch (e) {
+      body.innerHTML = '';
+      body.appendChild(el('<div class="projcard"><p class="sub" style="margin:0">مش قادرين نجيب حالة المشروع دلوقتي. جرّب تحديث الصفحة بعد شوية.</p></div>'));
+    }
+  }
+
+  function signIn(){
+    if (!auth) return;
+    var provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).catch(function(){
+      auth.signInWithRedirect(provider).catch(function(){
+        alert('الدخول بجوجل مفتحش. جرّب تاني، أو ابعت الطلب من غير حساب.');
+      });
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-signin]') : null;
+    if (t) { e.preventDefault(); signIn(); return; }
+    var o = e.target.closest ? e.target.closest('[data-signout]') : null;
+    if (o && auth) { e.preventDefault(); auth.signOut(); }
+  });
+
+  window.addEventListener('load', function(){
+    var ready = window.firebase && FB_API_KEY && FB_API_KEY.indexOf('PASTE') !== 0;
+    if (!ready) {
+      var box = document.getElementById('authBox');
+      if (box) box.innerHTML = '';
+      var body = document.getElementById('projectBody');
+      if (body) body.innerHTML = '<div class="projcard"><p class="sub" style="margin:0">صفحة المشروع هتفتح قريب — الدخول بجوجل لسه بيتظبط.</p></div>';
+      return;
+    }
+    try {
+      firebase.initializeApp({ apiKey: FB_API_KEY, authDomain: FB_AUTH_DOMAIN, databaseURL: FB_DB_URL, projectId: FB_PROJECT_ID });
+      auth = firebase.auth();
+      window.W2R.reload = loadProject;
+      auth.onAuthStateChanged(function(user){
+        if (user) {
+          window.W2R.uid = user.uid;
+          authBoxUser(user);
+          loadProject();
+        } else {
+          window.W2R.uid = null;
+          window.W2R.token = null;
+          authBoxSignIn();
+          promptSignIn('سجل دخول بجوجل عشان تشوف مشروعك هنا.');
+        }
+      });
+    } catch (err) {
+      var box2 = document.getElementById('authBox');
+      if (box2) box2.innerHTML = '';
     }
   });
 })();
