@@ -14,6 +14,17 @@
 <meta property="og:title" content="تحويل موقعك إلى تطبيق أندرويد أصلي | web to real app">
 <meta property="og:description" content="موقعك يستاهل يبقى تطبيق. إعادة بناء بكود أندرويد أصلي تحافظ على شكل موقعك ووظايفه، وبتستلم ملف جاهز للتثبيت.">
 <meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://web-to-real-app.pages.dev/">
+<meta property="og:site_name" content="web to real app">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="تحويل موقعك إلى تطبيق أندرويد أصلي | web to real app">
+<meta name="twitter:description" content="بنعيد بناء موقعك تطبيق أندرويد أصلي، مش صفحة ويب ملفوفة في متصفح. نفس شكل موقعك ووظايفه، أقرب ما يمكن.">
+<link rel="canonical" href="https://web-to-real-app.pages.dev/">
+<!-- ============================================================
+     تحقق Google Search Console: الصق هنا وسم الميتا اللي جوجل بتديه لك
+     بالشكل ده بالظبط (سطر واحد) وشيل العلامات بتاعة التعليق:
+     <meta name="google-site-verification" content="XXXXXXXX">
+     ============================================================ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -240,6 +251,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
 ::selection{background:#CFE1D9}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "web to real app",
+  "serviceType": "تحويل موقع إلكتروني إلى تطبيق أندرويد أصلي",
+  "description": "إعادة بناء موقع العميل تطبيق أندرويد أصلي بكود مكتوب، بنفس الهوية والوظائف، مع تسليم ملف APK وكود المشروع.",
+  "areaServed": "EG",
+  "url": "https://web-to-real-app.pages.dev/",
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://web-to-real-app.pages.dev/#request"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -766,24 +792,31 @@ const COPY = {
 
     var ctrl = new AbortController();
     var timer = setTimeout(function(){ ctrl.abort(); }, 15000);
+    var opts = { headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal };
+
     try {
-      var res = await fetch(FB_DB_URL + '/appRequests.json', {
+      /* 1) جزء الشغل — ده اللي أي متابع يقدر يقراه */
+      var workRes = await fetch(FB_DB_URL + '/appWork.json', Object.assign({
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: name,
-          contact: contact,
           site: site,
           screens: F.screens.value,
           notes: F.notes.value.trim(),
           createdAt: Date.now()
-        }),
-        signal: ctrl.signal
-      });
+        })
+      }, opts));
+      if (!workRes.ok) throw new Error('work');
+      var work = await workRes.json();
+      if (!work || !work.name) throw new Error('work-key');
+      var key = work.name;
+
+      /* 2) بيانات التواصل — مقفولة، بنفس المفتاح بالظبط */
+      var contactRes = await fetch(FB_DB_URL + '/appContacts/' + key + '.json', Object.assign({
+        method: 'PUT',
+        body: JSON.stringify({ name: name, contact: contact })
+      }, opts));
       clearTimeout(timer);
-      if (!res.ok) throw new Error('failed');
-      var data = await res.json();
-      if (!data || !data.name) throw new Error('failed');
+      if (!contactRes.ok) throw new Error('contact');
 
       form.reset();
       show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على ' + contact + '.');
