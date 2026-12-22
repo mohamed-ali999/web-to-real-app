@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============================================================
+     اسم الموقع: عدّله من سطر واحد في أول الـ <script> تحت (SITE_NAME)
+     شكل الخدمة: من SHAPE في نفس المكان ("native" | "pending")
+     ============================================================ -->
+<title>تطبيقك — نبني موقعك تطبيق أندرويد أصلي</title>
+<meta name="description" content="بنعيد بناء موقعك تطبيق أندرويد أصلي، مش صفحة ويب ملفوفة في متصفح. بنبدأ من قالب جاهز يناسب نوع موقعك، فالتطبيق بيخلص في أيام مش شهور.">
+<meta name="theme-color" content="#FBFAF6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تطبيقك — نبني موقعك تطبيق أندرويد أصلي">
+<meta property="og:description" content="موقعك يستاهل يبقى تطبيق. شاشات مكتوبة بكود أندرويد أصلي، على قالب جاهز لنوع موقعك، وبتستلم ملف جاهز للتثبيت.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F6B5C'/%3E%3Cpath d='M20 24h24M32 24v20' stroke='%23FBFAF6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FBFAF6;
+  --card:#FFFFFF;
+  --ink:#111A1C;
+  --ink-2:#3D4A4D;
+  --ink-3:#6C7A7C;
+  --line:#E4E5DD;
+  --line-2:#D3D6CC;
+  --accent:#0F6B5C;
+  --accent-d:#0A4C41;
+  --accent-soft:#E8F1ED;
+  --warm:#B4611F;
+  --radius:16px;
+  --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-0.01em;font-weight:700}
+p{margin:0}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.16em;color:var(--ink-3)}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,246,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:0 0 auto}
+.mark svg{width:17px;height:17px;display:block}
+nav{margin-inline-start:auto;display:flex;align-items:center;gap:20px}
+nav a{color:var(--ink-2);font-size:14.5px;font-weight:500}
+nav a:hover{color:var(--ink);text-decoration:none}
+.nav-cta{display:inline-block;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:9px 16px;border-radius:10px}
+.nav-cta:hover{background:var(--accent-d);text-decoration:none}
+@media(max-width:820px){nav .hide-s{display:none}}
+
+/* hero */
+.hero{position:relative;padding:54px 0 44px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(to left,rgba(15,107,92,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(15,107,92,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(120% 90% at 85% 0%,#000 20%,transparent 72%);
+  mask-image:radial-gradient(120% 90% at 85% 0%,#000 20%,transparent 72%);
+}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-d);
+  border:1px solid #CFE1D9;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{font-size:clamp(30px,6.2vw,50px);margin:18px 0 0;max-width:22ch}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:clamp(16px,2.4vw,19px);color:var(--ink-2);margin-top:16px;max-width:58ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer;
+  padding:13px 22px;border-radius:12px;border:1px solid transparent;
+  transition:transform .12s ease,background .15s ease,border-color .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px -10px rgba(15,107,92,.8)}
+.btn-primary:hover{background:var(--accent-d);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn-ghost:hover{background:#fff;text-decoration:none}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:var(--ink-3);font-size:14px}
+.hero-facts span{display:inline-flex;align-items:center;gap:7px}
+.tick{width:16px;height:16px;flex:0 0 auto;color:var(--accent)}
+
+/* honest note */
+.note{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  background:#FFFDF6;border:1px solid #EADFC2;border-right:4px solid var(--warm);
+  border-radius:12px;padding:16px 18px;margin-top:34px;max-width:800px;
+}
+.note .mono{color:var(--warm);letter-spacing:.1em}
+.note p{font-size:15px;color:#4A3B24}
+
+/* sections */
+section{padding:56px 0}
+section + section{border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;margin-bottom:28px}
+h2{font-size:clamp(22px,3.6vw,30px)}
+.sub{color:var(--ink-3);font-size:15.5px;margin-top:8px;max-width:64ch}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:17.5px;margin-bottom:8px}
+.card p{color:var(--ink-2);font-size:15px}
+.card .num{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);letter-spacing:.14em;display:block;margin-bottom:12px}
+.icon{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:14px;color:var(--accent-d)}
+.icon svg{width:18px;height:18px}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+@media(max-width:760px){.compare{grid-template-columns:1fr}}
+.compare > div{padding:22px}
+.compare > div + div{border-right:1px solid var(--line)}
+@media(max-width:760px){.compare > div + div{border-right:0;border-top:1px solid var(--line)}}
+.compare .no{background:#FCF7F4}
+.compare h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.compare .no h3{color:#8A4A22}
+.compare .yes h3{color:var(--accent-d)}
+.compare ul{list-style:none;margin:0;padding:0}
+.compare li{position:relative;padding-inline-start:22px;font-size:14.5px;color:var(--ink-2);margin-bottom:9px}
+.compare li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:8px;height:8px;border-radius:2px;background:currentColor;opacity:.35}
+.compare .yes li::before{background:var(--accent);opacity:.8}
+.hidden{display:none!important}
+
+/* templates */
+.tpl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.tpl{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.tpl{grid-template-columns:1fr}}
+.tpl .t{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tpl .t b{display:block;font-size:15.5px;margin-bottom:4px}
+.tpl .t span{font-size:13.5px;color:var(--ink-3);line-height:1.6;display:block}
+.tpl .t .sq{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-d);
+  display:grid;place-items:center;margin-bottom:10px}
+.tpl .t .sq svg{width:14px;height:14px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .n{font-size:13px;font-weight:700;color:#fff;background:var(--accent);width:26px;height:26px;border-radius:8px;
+  display:grid;place-items:center;margin-bottom:14px;font-family:ui-monospace,monospace}
+.step h3{font-size:17px;margin-bottom:8px}
+.step p{color:var(--ink-2);font-size:14.5px}
+
+/* deliver list */
+.deliver{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+@media(max-width:760px){.deliver{grid-template-columns:1fr}}
+.deliver .item{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px;color:var(--ink-2);
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.deliver b{color:var(--ink);font-weight:600;display:block;font-size:15px}
+.deliver small{color:var(--ink-3);font-size:13.5px;display:block;margin-top:2px}
+
+/* needs */
+.needs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+@media(max-width:760px){.needs{grid-template-columns:1fr}}
+.needs li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px;color:var(--ink-2);
+  padding:10px 0;border-bottom:1px dashed var(--line)}
+.needs b{color:var(--ink);font-weight:600}
+
+/* time box */
+.timebox{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.timebox{grid-template-columns:1fr}}
+.timebox .card .big{font-size:25px;font-weight:700;color:var(--accent-d);letter-spacing:-0.01em}
+.timebox .card p{font-size:14.5px}
+
+/* form */
+.form-sec{background:#F5F3EC}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:720px;
+  box-shadow:0 24px 60px -50px rgba(17,26,28,.5)}
+@media(max-width:520px){form{padding:18px}}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.field label .req{color:var(--warm)}
+.field .hint{font-size:12.5px;color:var(--ink-3);font-weight:400;margin-inline-start:6px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{
+  width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+  background:#FDFCF9;border:1px solid var(--line-2);border-radius:10px;padding:12px 13px;
+  transition:border-color .15s,box-shadow .15s;appearance:none;
+}
+textarea{min-height:104px;resize:vertical}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236C7A7C' stroke-width='2.2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 12px center;padding-inline-start:34px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,107,92,.13)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
+.form-foot .btn{min-width:150px}
+.status{font-size:14px;margin-top:14px;display:none;border-radius:10px;padding:12px 14px}
+.status.ok{display:block;background:var(--accent-soft);color:var(--accent-d);border:1px solid #CFE1D9}
+.status.err{display:block;background:#FDF0EC;color:#8A2F14;border:1px solid #EFD2C8}
+.privacy-mini{font-size:12.5px;color:var(--ink-3);margin-top:14px;max-width:60ch}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:2px 0}
+details summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;padding:16px 0}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";margin-inline-start:auto;color:var(--accent);font-size:22px;font-weight:400;line-height:1}
+details[open] summary::after{content:"–"}
+details .a{padding:0 0 18px;color:var(--ink-2);font-size:15px;max-width:74ch}
+
+/* privacy + footer */
+.privacy-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;font-size:14.5px;color:var(--ink-2)}
+.privacy-box h3{font-size:16px;margin-bottom:10px;color:var(--ink)}
+.privacy-box ul{margin:10px 0 0;padding-inline-start:20px}
+.privacy-box li{margin-bottom:7px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);font-size:13.5px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.foot .right{margin-inline-start:auto}
+@media(max-width:600px){.foot .right{margin-inline-start:0}}
+::selection{background:#CFE1D9}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FBFAF6" stroke-width="2.4" stroke-linecap="round"><path d="M5 8h14M12 8v9"/></svg>
+      </span>
+      <span data-site-name>تطبيقك</span>
+    </a>
+    <nav>
+      <a class="hide-s" href="#service">الخدمة</a>
+      <a class="hide-s" href="#templates">القوالب</a>
+      <a class="hide-s" href="#how">بنشتغل إزاي</a>
+      <a class="hide-s" href="#deliver">بتستلم إيه</a>
+      <a class="hide-s" href="#faq">أسئلة</a>
+      <a class="nav-cta" href="#request">اطلب مشروعك</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> تطبيق أندرويد أصلي من موقعك</span>
+      <h1>موقعك يستاهل يبقى <em>تطبيق على الموبايل</em></h1>
+      <p class="lead" data-copy="heroLead"></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#request">اطلب مشروعك</a>
+        <a class="btn btn-ghost" href="#service">اعرف بنعمل إيه بالظبط</a>
+      </div>
+      <div class="hero-facts" id="heroFacts"></div>
+
+      <div class="note">
+        <span class="mono">بصراحة</span>
+        <p data-copy="note"></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="service">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">01 / الخدمة</span>
+        <div>
+          <h2>إيه اللي بنعمله بالظبط</h2>
+          <p class="sub">الموقع والتطبيق حاجتين مختلفين. إحنا بناخد المحتوى والخدمة اللي في موقعك ونعيد بناءهم تطبيق مكتوب بكود أندرويد.</p>
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16M8 9v10"/></svg></div>
+          <span class="num">الخطوة الأولى</span>
+          <h3>بنقرا موقعك ونرتّب الشاشات</h3>
+          <p>بنراجع صفحات موقعك والخدمات اللي فيه، ونحدد إيه اللي يستاهل يبقى شاشة في التطبيق. مش كل صفحة بتتحوّل شاشة، ولو الموقع مش مناسب يبقى تطبيق بنقولك قبل ما نبدأ.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg></div>
+          <span class="num">البناء</span>
+          <h3 data-copy="buildTitle"></h3>
+          <p data-copy="buildText"></p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></div>
+          <span class="num">التسليم</span>
+          <h3>بتستلم ملف يتثبت فعلاً</h3>
+          <p>تطبيق باسمك وأيقونتك، جاهز يتثبت على أي موبايل أندرويد، ومعاه كود المشروع على ريبو خاص باسمك.</p>
+        </div>
+      </div>
+
+      <div id="differenceWrap" class="hidden" style="margin-top:26px">
+        <h3 style="font-size:17px;margin-bottom:12px" data-copy="differenceTitle"></h3>
+        <div class="compare" id="compareGrid"></div>
+      </div>
+
+      <p class="sub" style="margin-top:18px" data-copy="techNote"></p>
+    </div>
+  </section>
+
+  <section id="templates">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">02 / القوالب</span>
+        <div>
+          <h2>بنبدأ من قالب جاهز — وده اللي بيخلّي الموضوع سريع</h2>
+          <p class="sub">عندنا مكتبة قوالب تطبيقات مبنية بالفعل لأنواع المواقع الشائعة: الشاشات والتنقل والإشعارات والدخول شغالين من الأول. بنختار القالب الأقرب لنوع موقعك، وبعدها بنحط شاشاتك وبياناتك وهوية موقعك.</p>
+        </div>
+      </div>
+      <div class="tpl">
+        <div class="t">
+          <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 1 1-3-6.2L21 4v5h-5"/></svg></span>
+          <b>شات ومجتمعات</b>
+          <span>غرف، رسائل، إشعارات، وملف شخصي.</span>
+        </div>
+        <div class="t">
+          <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6h15l-2 9H8L6 6z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></span>
+          <b>متجر</b>
+          <span>كتالوج، سلة، طلبات، وتتبع.</span>
+        </div>
+        <div class="t">
+          <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span>
+          <b>مدونة ومحتوى</b>
+          <span>مقالات، تصنيفات، حفظ للقراءة بعدين.</span>
+        </div>
+        <div class="t">
+          <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span>
+          <b>حجز ومواعيد</b>
+          <span>مواعيد متاحة، حجز، وتأكيد.</span>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:16px">
+        موقعك مش من الأنواع دي؟ عادي — القالب مش شرط، هو بس نقطة بداية أسرع. بنبني من الأساس لما يحتاج الأمر،
+        والقالب اللي بنستخدمه بيتسلّم معاك في كود المشروع، فمفيش حاجة مقفولة عليك.
+      </p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">03 / الطريقة</span>
+        <div>
+          <h2>بنشتغل إزاي — 3 خطوات</h2>
+          <p class="sub">من أول رسالة لحد ملف التطبيق على موبايلك.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">1</span>
+          <h3>تبعت الطلب</h3>
+          <p>املأ الفورم تحت: لينك موقعك أو ريبو GitHub، اسم التطبيق، والأيقونة لو عندك. لو الملفات مش على لينك، ارفعها على Drive وحط اللينك.</p>
+        </div>
+        <div class="step">
+          <span class="n">2</span>
+          <h3>نبعتلك الخطة</h3>
+          <p>بنراجع موقعك، ونقولك القالب اللي هنبدأ منه، وقائمة الشاشات، واللي محتاجينه منك، والمدة والسعر قبل أي شغل.</p>
+        </div>
+        <div class="step">
+          <span class="n">3</span>
+          <h3>نبني ونسلّم</h3>
+          <p>بعد موافقتك بنبدأ، وبتجرب نسخة على موبايلك. لما تقول تمام، بتستلم الـ APK النهائي وكود المشروع.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deliver">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">04 / التسليم</span>
+        <div>
+          <h2>بتستلم إيه في الآخر</h2>
+          <p class="sub">حاجات محددة، مش وعود.</p>
+        </div>
+      </div>
+      <div class="deliver" id="deliverGrid"></div>
+      <p class="sub" style="margin-top:16px">
+        حساب المطوّر على Google Play بيتفتح باسمك انت، والرسوم بتتدفع لجوجل مباشرة. إحنا بنجهّز الملفات والخطوات،
+        وبنمشي معاك فيها خطوة بخطوة، لكن الحساب والنشر بيبقوا بتوعك.
+      </p>
+    </div>
+  </section>
+
+  <section id="needs">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">05 / المطلوب منك</span>
+        <div>
+          <h2>اللي محتاجينه منك عشان نبدأ</h2>
+          <p class="sub">كل ما تكون الحاجات دي جاهزة، الشغل بيمشي أسرع.</p>
+        </div>
+      </div>
+      <ul class="needs">
+        <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>ملفات الموقع أو كود الريبو</b><br>ZIP فيه ملفات الموقع، أو لينك ريبو GitHub (عام أو بصلاحية قراءة).</span></li>
+        <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>اسم التطبيق</b><br>الاسم اللي هيظهر تحت الأيقونة على الموبايل.</span></li>
+        <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>الأيقونة</b><br>لو عندك أيقونة أو لوجو. لو لأ، بنعملها من هوية موقعك.</span></li>
+        <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>قائمة الشاشات المهمة</b><br>إيه أهم 3 أو 4 حاجات المستخدم بيعملها في موقعك.</span></li>
+        <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>حساب تجريبي</b><br>لو الموقع فيه تسجيل دخول، حساب نجرّب عليه.</span></li>
+        <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>صلاحية على الخدمات الخارجية</b><br>لو الموقع بيستخدم API أو بوابة دفع أو استضافة، محتاجين صلاحية أو مفاتيح للاختبار.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="time">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">06 / المدة</span>
+        <div>
+          <h2>بياخد وقت قد إيه</h2>
+          <p class="sub">أيام، مش شهور. المدة بتتحدد بعد ما نشوف موقعك، وبتتكتب في الخطة قبل البدء:</p>
+        </div>
+      </div>
+      <div class="timebox" id="timeGrid"></div>
+      <p class="sub" style="margin-top:14px">السعر بيتحدد في الخطة اللي بنبعتها قبل البدء. مفيش أي مبلغ بيتدفع قبل ما توافق على الخطة والشاشات المكتوبة فيها.</p>
+    </div>
+  </section>
+
+  <section id="request" class="form-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">07 / الطلب</span>
+        <div>
+          <h2>اطلب مشروعك</h2>
+          <p class="sub">اكتب البيانات الأساسية وبس. هنرد عليك على وسيلة التواصل اللي تكتبها، وبنسألك عن الباقي في الرد.</p>
+        </div>
+      </div>
+
+      <form id="reqForm" novalidate>
+        <div class="field">
+          <label for="f-name">الاسم <span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="اسمك">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="f-contact">وسيلة التواصل <span class="req">*</span><span class="hint">إيميل أو رقم واتساب</span></label>
+            <input id="f-contact" name="contact" type="text" required placeholder="name@mail.com أو 01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="f-site">لينك الموقع أو الريبو <span class="req">*</span><span class="hint">أو لينك ملفات على Drive</span></label>
+            <input id="f-site" name="site_link" type="text" required placeholder="https://...">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-screens">عدد الشاشات التقريبي</label>
+          <select id="f-screens" name="screens">
+            <option value="من 1 إلى 3">من 1 إلى 3</option>
+            <option value="من 4 إلى 6">من 4 إلى 6</option>
+            <option value="أكتر من 6">أكتر من 6</option>
+            <option value="مش متأكد — محتاج ترشيح">مش متأكد — محتاج ترشيح</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-notes">حاجة تحب تقولها عن الموقع أو التطبيق؟</label>
+          <textarea id="f-notes" name="notes" placeholder="مثال: الموقع فيه حسابات ودردشة، وأهم حاجة عندي الإشعارات تشتغل."></textarea>
+        </div>
+
+        <!-- honeypot: hidden from people, bots fill it -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-hp">Website</label>
+          <input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit" id="reqBtn">ابعت الطلب</button>
+          <span class="mono" style="letter-spacing:.08em">الرد عادةً في نفس اليوم</span>
+        </div>
+        <div class="status" id="reqStatus" role="status" aria-live="polite"></div>
+        <p class="privacy-mini">
+          بتبعت البيانات دي على بريدنا بس، ومش بنستخدمها غير للرد على طلبك.
+          <a href="#privacy">تفاصيل الخصوصية</a>.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">08 / أسئلة</span>
+        <div><h2>أسئلة بتتكرر</h2></div>
+      </div>
+      <div id="faqList">
+        <details open>
+          <summary>ده تحويل تلقائي؟</summary>
+          <div class="a">لأ، مفيش تحويل أوتوماتيك من غير مراجعة. بنراجع موقعك الأول، بنختار القالب الأقرب لنوعه، وبنبعتلك الشاشات اللي هتتبني والمدة قبل ما نبدأ أي شغل.</div>
+        </details>
+        <details>
+          <summary>إزاي التطبيق بيخلص في أيام مش شهور؟</summary>
+          <div class="a">لأن الشاشات الأساسية في القالب (التنقل، الدخول، الإشعارات، تحميل الصور) مبنية ومجرّبة بالفعل. الوقت بيروح في الحاجة اللي خاصة بموقعك: شاشاتك، بياناتك، هويتك، والاختبار — مش في إعادة اختراع الأساسيات كل مرة.</div>
+        </details>
+        <details>
+          <summary>موقعي فيه حسابات وتسجيل دخول — التطبيق هيشتغل بنفس البيانات؟</summary>
+          <div class="a">أيوه، طالما موقعك بيستخدم API. التطبيق بيكلم نفس الـ API، والمستخدم بيدخل بنفس حسابه وبياناته.</div>
+        </details>
+        <details>
+          <summary>هل تنشروا التطبيق على Google Play بدالي؟</summary>
+          <div class="a">بنجهزلك ملف AAB والوصف وصور الشاشات وقائمة الخطوات، وبنمشي معاك في النشر خطوة بخطوة. النشر نفسه بيبقى على حساب المطوّر بتاعك انت، لأن الحساب لازم يبقى باسمك عشان التطبيق يفضل تحت اسمك.</div>
+        </details>
+        <details>
+          <summary>هل ينفع تطبيق آيفون كمان؟</summary>
+          <div class="a">بنبدأ بأندرويد. آيفون بيتقيّم لكل مشروع لوحده حسب احتياجه، ومش بنوعد بموعد له قبل ما نراجع الموقع.</div>
+        </details>
+        <details>
+          <summary>الكود بتاعي بعد التسليم؟</summary>
+          <div class="a">أيوه. المشروع بيتسلّم على ريبو خاص باسمك، تقدر تكمّل عليه مع أي مبرمج، ومش مربوط فينا بأي حاجة.</div>
+        </details>
+        <details>
+          <summary>موقعي مش مكتوب بكود — عندي صفحات HTML جاهزة بس.</summary>
+          <div class="a">عادي. ملفات HTML كفاية، وبنراجع الصفحات ونحدد الشاشات منها. لو الموقع معمول على منصة زي WordPress أو Shopify، ابعت اللينك والصلاحية وإحنا نشوف.</div>
+        </details>
+        <details>
+          <summary>موقعي فيه دفع إلكتروني — ينفع في التطبيق؟</summary>
+          <div class="a">ممكن، حسب طريقة الدفع اللي بتستخدمها وسياسة Google Play. لو التطبيق بيبيع محتوى رقمي، جوجل بتطلب استخدام نظام الدفع بتاعها في حالات معينة. بنراجع ده معاك في الخطة قبل البدء.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">09 / الخصوصية</span>
+        <div><h2>الخصوصية باختصار</h2></div>
+      </div>
+      <div class="privacy-box">
+        <h3>بياناتك في الفورم</h3>
+        <ul>
+          <li>اللي بتكتبه في الفورم (الاسم، وسيلة التواصل، لينك موقعك، ملاحظاتك) بيتبعت على بريدنا عن طريق خدمة استقبال نماذج (FormSubmit)، وبنستخدمه للرد على طلبك وبس.</li>
+          <li>مفيش كوكيز تتبع ولا أدوات تحليلات ولا إعلانات على الصفحة دي.</li>
+          <li>مش بنشارك بياناتك مع أي حد تالت غير خدمة الفورم اللي بتنقل الرسالة على بريدنا.</li>
+          <li>لو بعتّ طلب وعايز نحذفه، ابعت لنا وهنمسحه.</li>
+        </ul>
+        <h3 style="margin-top:16px">ملفات موقعك</h3>
+        <ul>
+          <li>ملفات موقعك أو كودك بتتبعت لنا للعمل عليها بس، ومش بنستخدمها في حاجة تانية.</li>
+          <li>مش بنشارك كودك ولا بيانات مستخدمينك مع أي طرف تالت.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> <span data-site-name>تطبيقك</span> — كل الحقوق محفوظة.</span>
+    <span class="right"><a href="#request">اطلب مشروعك</a> · <a href="#privacy">الخصوصية</a></span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   1) اسم الموقع — غيّره من هنا (سطر واحد)
+   2) شكل الخدمة — "native" | "pending"
+   3) بريد استقبال الطلبات
+   ============================================================ */
+const SITE_NAME = "تطبيقك";
+const SHAPE = "native";
+const CONTACT_EMAIL = "max62076207@gmail.com";
+/* ============================================================ */
+
+/* كل الكلام اللي بيتغير حسب شكل الخدمة في الكائن ده وبس */
+const COPY = {
+  native: {
+    heroLead: "بناخد ملفات موقعك أو كود الريبو، ونعيد بناءه تطبيق أندرويد أصلي. الشاشات بتتكتب بالكود من الأول، مش صفحة ويب ملفوفة جوّه متصفح — وبنبدأ من قالب جاهز لنوع موقعك، فالبناء بيخلص في أيام.",
+    heroFacts: ["كود أصلي، مش WebView", "قالب جاهز لنوع موقعك", "أيام مش شهور", "APK + كود المشروع"],
+    note: "القالب بيسرّع البداية، بس مش بيحوّل موقعك لوحده: بنراجع موقعك، بنختار القالب الأقرب، وبنبني عليه شاشاتك وبياناتك وهويتك. وبنبعتلك الخطة والمدة قبل ما نبدأ أي شغل.",
+    buildTitle: "بنعيد البناء بكود أندرويد",
+    buildText: "بنختار القالب الأقرب لنوع موقعك، وبنعيد بناء شاشاتك عليه بكود أصلي. التنقل والإشعارات وتنزيل الملفات بتبقى من نظام الموبايل نفسه، والتطبيق بيكلم نفس الخدمات اللي موقعك بيستخدمها.",
+    techNote: "ملاحظة مهمة: لو موقعك بيعتمد على سيرفر أو قاعدة بيانات، التطبيق بيكلم نفس الـ API اللي موقعك بيستخدمه. إحنا مش بنعمل سيرفر جديد من عندنا، وبنحتاج صلاحية على أي خدمة خارجية الموقع بيستخدمها.",
+    differenceTitle: "أصلي ولا WebView؟ الفرق واضح",
+    difference: [
+      { kind: "no", title: "اللي مش بنعمله", items: [
+        "مش بنلف موقعك في WebView ونسميه تطبيق.",
+        "مش بنسلّمك شاشة بتفتح المتصفح جوّه التطبيق.",
+        "مش بنوعد بتحويل أوتوماتيك من غير مراجعة.",
+        "مش بننشر على المتجر بحسابنا بدالك."
+      ]},
+      { kind: "yes", title: "اللي بتستلمه", items: [
+        "شاشات مكتوبة بكود أندرويد، بتفتح وتتنقل زي أي تطبيق من المتجر.",
+        "واجهة معمولة على مقاس الموبايل، مش نسخة مصغّرة من الموقع.",
+        "إشعارات وتنزيل ملفات ومشاركة من نظام الموبايل.",
+        "الكود بتاعك، تقدر تطوّره مع أي مبرمج بعده."
+      ]}
+    ],
+    timeline: [
+      { big: "3 إلى 5 أيام عمل", d: "موقع بسيط: 3 إلى 4 شاشات على قالب قريب منه، بدون حسابات ولا دفع (زي موقع تعريفي أو كتالوج أو مدونة)." },
+      { big: "أسبوع إلى أسبوعين", d: "موقع فيه تسجيل دخول أو بيانات مستخدمين أو دفع إلكتروني أو شاشات كتير. بنقسم الشغل لمراحل، وتشوف تقدم كل مرحلة." }
+    ],
+    deliver: [
+      { t: "ملف APK جاهز للتثبيت", d: "يتثبت على أي موبايل أندرويد مباشرة، وتقدر تبعته لناس تجربه." },
+      { t: "ملف AAB للمتجر", d: "النسخة اللي Google Play بيطلبها، لو قررت تنشر." },
+      { t: "كود المشروع كامل", d: "على ريبو خاص باسمك، مع تعليمات البناء (build) لو حبيت تعدّل." },
+      { t: "أيقونة وشاشة بداية", d: "على هوية موقعك، أو بنعملهم من الصفر لو مش عندك." },
+      { t: "نسخة تجريبية قبل التسليم", d: "بتجربها بنفسك، وبنعدّل اللي مش عاجبك قبل النسخة النهائية." },
+      { t: "قائمة احتياجات المتجر", d: "حساب مطوّر Google Play (رسوم تسجيل تدفعها لجوجل مرة واحدة)، وصف التطبيق، صور الشاشات، وسياسة خصوصية." }
+    ],
+    faqExtra: []
+  },
+
+  pending: {
+    heroLead: "بناخد ملفات موقعك أو كود الريبو، ونبني منه تطبيق أندرويد باسمك وأيقونتك، جاهز يتثبت على أي موبايل.",
+    heroFacts: ["تطبيق باسمك وأيقونتك", "جاهز يتثبت على الموبايل", "نسخة تجريبية قبل التسليم"],
+    note: "بنراجع موقعك الأول، وبنبعتلك الشاشات اللي هتتبني والمدة المتوقعة قبل ما نبدأ أي شغل.",
+    buildTitle: "بنبني التطبيق على مراحل",
+    buildText: "بنبدأ بالشاشات الأساسية، وبعدها التفاصيل، وبتشوف تقدم كل مرحلة على موبايلك.",
+    techNote: "ملاحظة مهمة: التطبيق بيشتغل على نفس بيانات موقعك، وإحنا مش بنعمل سيرفر جديد من عندنا.",
+    difference: null,
+    timeline: [],
+    deliver: [
+      { t: "تطبيق جاهز للتثبيت", d: "ملف يتثبت على أي موبايل أندرويد مباشرة." },
+      { t: "ملفات المشروع كاملة", d: "على ريبو خاص باسمك." }
+    ],
+    faqExtra: []
+  }
+};
+
+(function(){
+  var c = COPY[SHAPE] || COPY.pending;
+
+  document.querySelectorAll('[data-site-name]').forEach(function(el){ el.textContent = SITE_NAME; });
+  document.title = SITE_NAME + ' — نبني موقعك تطبيق أندرويد أصلي';
+  var ogt = document.querySelector('meta[property="og:title"]');
+  if (ogt) ogt.setAttribute('content', SITE_NAME + ' — نبني موقعك تطبيق أندرويد أصلي');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    var key = el.getAttribute('data-copy');
+    if (c[key]) el.textContent = c[key];
+  });
+
+  var TICK = '<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+
+  var facts = document.getElementById('heroFacts');
+  (c.heroFacts || []).forEach(function(txt){
+    var s = document.createElement('span');
+    s.innerHTML = TICK;
+    s.appendChild(document.createTextNode(' ' + txt));
+    facts.appendChild(s);
+  });
+
+  var grid = document.getElementById('deliverGrid');
+  (c.deliver || []).forEach(function(item){
+    var d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = TICK;
+    var box = document.createElement('div');
+    var b = document.createElement('b'); b.textContent = item.t;
+    var sm = document.createElement('small'); sm.textContent = item.d;
+    box.appendChild(b); box.appendChild(sm);
+    d.appendChild(box);
+    grid.appendChild(d);
+  });
+
+  var tg = document.getElementById('timeGrid');
+  (c.timeline || []).forEach(function(item){
+    var d = document.createElement('div');
+    d.className = 'card';
+    var b = document.createElement('span'); b.className = 'big'; b.textContent = item.big;
+    var p = document.createElement('p'); p.style.marginTop = '6px'; p.textContent = item.d;
+    d.appendChild(b); d.appendChild(p);
+    tg.appendChild(d);
+  });
+
+  if (c.difference && c.difference.length) {
+    var wrap = document.getElementById('differenceWrap');
+    var cmp = document.getElementById('compareGrid');
+    c.difference.forEach(function(col){
+      var d = document.createElement('div');
+      d.className = col.kind === 'no' ? 'no' : 'yes';
+      var h = document.createElement('h3');
+      h.innerHTML = '<span aria-hidden="true">' + (col.kind === 'no' ? '✕' : '✓') + '</span> ';
+      h.appendChild(document.createTextNode(col.title));
+      d.appendChild(h);
+      var ul = document.createElement('ul');
+      col.items.forEach(function(it){ var li = document.createElement('li'); li.textContent = it; ul.appendChild(li); });
+      d.appendChild(ul);
+      cmp.appendChild(d);
+    });
+    wrap.classList.remove('hidden');
+  }
+
+  (c.faqExtra || []).forEach(function(item){
+    var d = document.createElement('details');
+    var s = document.createElement('summary'); s.textContent = item.q;
+    var a = document.createElement('div'); a.className = 'a'; a.textContent = item.a;
+    d.appendChild(s); d.appendChild(a);
+    document.getElementById('faqList').prepend(d);
+  });
+
+  /* ---- form ---- */
+  var form = document.getElementById('reqForm');
+  var btn = document.getElementById('reqBtn');
+  var statusEl = document.getElementById('reqStatus');
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
+
+  function show(kind, text){
+    statusEl.className = 'status ' + kind;
+    statusEl.textContent = text;
+  }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    var name = form.name.value.trim();
+    var contact = form.contact.value.trim();
+    var site = form.site_link.value.trim();
+    if (form._honey.value.trim()) return; /* bot */
+    if (!name || !contact || !site) {
+      show('err', 'لازم تكتب الاسم ووسيلة التواصل ولينك الموقع.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'بنبعت...';
+    statusEl.className = 'status';
+    statusEl.textContent = '';
+
+    var payload = {
+      _subject: 'طلب تطبيق جديد — ' + SITE_NAME,
+      _template: 'table',
+      _captcha: 'false',
+      'الاسم': name,
+      'وسيلة التواصل': contact,
+      'الموقع': site,
+      'عدد الشاشات': form.screens.value,
+      'ملاحظات': form.notes.value.trim() || '—',
+      'الصفحة': location.href
+    };
+
+    try {
+      var res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      var data = null;
+      try { data = await res.json(); } catch (err) {}
+      if (!res.ok || (data && data.success === false)) throw new Error('failed');
+
+      form.reset();
+      show('ok', 'وصلنا طلبك. هنراجعه ونرد عليك على ' + contact + '.');
+      btn.textContent = 'اتبعت ✓';
+      setTimeout(function(){ btn.disabled = false; btn.textContent = 'ابعت طلب تاني'; }, 3500);
+    } catch (err) {
+      show('err', 'الطلب مابعتش. جرّب تاني بعد شوية، أو ابعت نفس البيانات على ' + CONTACT_EMAIL + '.');
+      btn.disabled = false;
+      btn.textContent = 'ابعت الطلب';
+    }
+  });
+})();
+</script>
+</body>
+</html>
