@@ -852,25 +852,35 @@ const COPY = {
 
     try {
       /* 1) جزء الشغل — ده اللي أي متابع يقدر يقراه */
-      var workBody = {
-        site: site,
-        screens: F.screens.value,
-        notes: F.notes.value.trim(),
-        createdAt: Date.now()
-      };
-      if (window.W2R && window.W2R.uid) workBody.uid = window.W2R.uid;
-      var workUrl = FB_DB_URL + '/appWork.json' + (window.W2R && window.W2R.token ? '?auth=' + encodeURIComponent(window.W2R.token) : '');
-      var workRes = await fetch(workUrl, Object.assign({
+      var token = (window.W2R && window.W2R.token) ? window.W2R.token : null;
+      var authQ = token ? '?auth=' + encodeURIComponent(token) : '';
+
+      /* 1) الطلب نفسه — مسار عام، مالوش أي بيانات شخصية */
+      var workRes = await fetch(FB_DB_URL + '/appWork.json', Object.assign({
         method: 'POST',
-        body: JSON.stringify(workBody)
+        body: JSON.stringify({
+          site: site,
+          screens: F.screens.value,
+          notes: F.notes.value.trim(),
+          createdAt: Date.now()
+        })
       }, opts));
       if (!workRes.ok) throw new Error('work');
       var work = await workRes.json();
       if (!work || !work.name) throw new Error('work-key');
       var key = work.name;
 
-      /* 2) بيانات التواصل — مقفولة، بنفس المفتاح بالظبط */
-      var contactRes = await fetch(FB_DB_URL + '/appContacts/' + key + '.json' + (window.W2R && window.W2R.token ? '?auth=' + encodeURIComponent(window.W2R.token) : ''), Object.assign({
+      /* 2) ربط الطلب بصاحبه — مقفول، بيقراه صاحبه بس */
+      if (window.W2R && window.W2R.uid && token) {
+        var ownRes = await fetch(FB_DB_URL + '/appOwners/' + key + '.json' + authQ, Object.assign({
+          method: 'PUT',
+          body: JSON.stringify({ uid: window.W2R.uid })
+        }, opts));
+        if (!ownRes.ok) throw new Error('owner');
+      }
+
+      /* 3) بيانات التواصل — مقفولة، بنفس المفتاح بالظبط */
+      var contactRes = await fetch(FB_DB_URL + '/appContacts/' + key + '.json' + authQ, Object.assign({
         method: 'PUT',
         body: JSON.stringify({ name: name, contact: contact })
       }, opts));
@@ -968,12 +978,18 @@ window.W2R = { uid: null, token: null, reload: null };
     try {
       var token = await auth.currentUser.getIdToken();
       window.W2R.token = token;
-      var url = FB_DB_URL + '/appWork.json?auth=' + encodeURIComponent(token) +
-                '&orderBy="uid"&equalTo="' + encodeURIComponent(window.W2R.uid) + '"';
-      var res = await fetch(url);
-      if (!res.ok) throw new Error('read ' + res.status);
-      var data = await res.json() || {};
-      var keys = Object.keys(data);
+      var ownersUrl = FB_DB_URL + '/appOwners.json?auth=' + encodeURIComponent(token) +
+                      '&orderBy="uid"&equalTo="' + encodeURIComponent(window.W2R.uid) + '"';
+      var ownRes = await fetch(ownersUrl);
+      if (!ownRes.ok) throw new Error('read ' + ownRes.status);
+      var owners = await ownRes.json() || {};
+      var keys = Object.keys(owners);
+      var data = {};
+      await Promise.all(keys.map(async function(k){
+        var r = await fetch(FB_DB_URL + '/appWork/' + k + '.json');
+        if (r.ok) { var v = await r.json(); if (v) data[k] = v; }
+      }));
+      keys = keys.filter(function(k){ return !!data[k]; });
       body.innerHTML = '';
       if (!keys.length) {
         body.appendChild(el('<div class="projcard"><p class="sub" style="margin:0 0 12px">مفيش مشروع مربوط بحسابك لحد الآن. ابعت الطلب وانت مسجل دخول وهتلاقيه هنا.</p><a class="btn btn-ghost" href="#request">اطلب مشروعك</a></div>'));
