@@ -7,11 +7,11 @@
      اسم الموقع: عدّله من سطر واحد في أول الـ <script> تحت (SITE_NAME)
      شكل الخدمة: من SHAPE في نفس المكان ("native" | "pending")
      ============================================================ -->
-<title>تطبيقك — نبني موقعك تطبيق أندرويد أصلي</title>
+<title>تحويل موقعك إلى تطبيق أندرويد أصلي | web to real app</title>
 <meta name="description" content="بنعيد بناء موقعك تطبيق أندرويد أصلي، مش صفحة ويب ملفوفة في متصفح. نفس شكل موقعك ووظايفه، أقرب ما يمكن — إعادة بناء أمينة، مش نسخة مطابقة بالحرف.">
 <meta name="theme-color" content="#FBFAF6">
 <meta property="og:type" content="website">
-<meta property="og:title" content="تطبيقك — نبني موقعك تطبيق أندرويد أصلي">
+<meta property="og:title" content="تحويل موقعك إلى تطبيق أندرويد أصلي | web to real app">
 <meta property="og:description" content="موقعك يستاهل يبقى تطبيق. إعادة بناء بكود أندرويد أصلي تحافظ على شكل موقعك ووظايفه، وبتستلم ملف جاهز للتثبيت.">
 <meta property="og:locale" content="ar_EG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +62,7 @@ header{
 .bar{display:flex;align-items:center;gap:14px;height:62px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:var(--ink)}
 .brand:hover{text-decoration:none}
+.brandname{font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;font-size:16.5px;unicode-bidi:isolate}
 .mark{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:0 0 auto}
 .mark svg{width:17px;height:17px;display:block}
 nav{margin-inline-start:auto;display:flex;align-items:center;gap:20px}
@@ -243,7 +244,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#FBFAF6" stroke-width="2.4" stroke-linecap="round"><path d="M5 8h14M12 8v9"/></svg>
       </span>
-      <span data-site-name>تطبيقك</span>
+      <span class="brandname" data-site-name dir="ltr">web to real app</span>
     </a>
     <nav>
       <a class="hide-s" href="#service">الخدمة</a>
@@ -562,7 +563,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
 
 <footer>
   <div class="wrap foot">
-    <span>© <span id="year">2026</span> <span data-site-name>تطبيقك</span> — كل الحقوق محفوظة.</span>
+    <span>© <span id="year">2026</span> <span data-site-name dir="ltr">web to real app</span> — كل الحقوق محفوظة.</span>
     <span class="right"><a href="#request">اطلب مشروعك</a> · <a href="#privacy">الخصوصية</a></span>
   </div>
 </footer>
@@ -573,7 +574,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-3);f
    2) شكل الخدمة — "native" | "pending"
    3) بريد استقبال الطلبات
    ============================================================ */
-const SITE_NAME = "تطبيقك";
+const SITE_NAME = "web to real app";
+const PAGE_TITLE_AR = "تحويل موقعك إلى تطبيق أندرويد أصلي";
 const SHAPE = "native";
 const CONTACT_EMAIL = "max62076207@gmail.com";
 /* ============================================================ */
@@ -638,9 +640,9 @@ const COPY = {
   var c = COPY[SHAPE] || COPY.pending;
 
   document.querySelectorAll('[data-site-name]').forEach(function(el){ el.textContent = SITE_NAME; });
-  document.title = SITE_NAME + ' — نبني موقعك تطبيق أندرويد أصلي';
+  document.title = PAGE_TITLE_AR + ' | ' + SITE_NAME;
   var ogt = document.querySelector('meta[property="og:title"]');
-  if (ogt) ogt.setAttribute('content', SITE_NAME + ' — نبني موقعك تطبيق أندرويد أصلي');
+  if (ogt) ogt.setAttribute('content', PAGE_TITLE_AR + ' | ' + SITE_NAME);
   document.getElementById('year').textContent = new Date().getFullYear();
 
   document.querySelectorAll('[data-copy]').forEach(function(el){
